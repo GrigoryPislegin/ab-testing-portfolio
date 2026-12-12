@@ -1,34 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 850 306" width="850" height="306" font-family="Arial, sans-serif"><title>Дополнительная выручка на клиента, $</title><desc>Точки показывают разницу средних. Интервалы Бонферрони совместно покрывают три разницы с уровнем 95%.</desc><rect width="850" height="306" rx="14" fill="#ffffff"/>
-<text x="24.00" y="34" text-anchor="start" font-size="22" font-weight="700" fill="#18273b">Дополнительная выручка на клиента, $</text>
-<text x="24.00" y="60" text-anchor="start" font-size="14" font-weight="400" fill="#50627a">Точки показывают разницу средних. Интервалы Бонферрони совместно покрывают три разницы с уровнем 95%.</text>
-<line x1="222.00" y1="81.00" x2="222.00" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
-<text x="222.00" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">−0,3</text>
-<line x1="310.40" y1="81.00" x2="310.40" y2="261.00" stroke="#9aabbe" stroke-width="2" stroke-linecap="round"/>
-<text x="310.40" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,0</text>
-<line x1="398.80" y1="81.00" x2="398.80" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
-<text x="398.80" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,3</text>
-<line x1="487.20" y1="81.00" x2="487.20" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
-<text x="487.20" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,6</text>
-<line x1="575.60" y1="81.00" x2="575.60" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
-<text x="575.60" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,9</text>
-<line x1="664.00" y1="81.00" x2="664.00" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
-<text x="664.00" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">1,2</text>
-<text x="24.00" y="116" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Муж. − контроль</text>
-<line x1="434.78" y1="110.00" x2="639.70" y2="110.00" stroke="#244abe" stroke-width="3" stroke-linecap="round"/>
-<circle cx="537.24" cy="110" r="7" fill="#244abe" stroke="white" stroke-width="2"/>
-<line x1="434.78" y1="104.00" x2="434.78" y2="116.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
-<line x1="639.70" y1="104.00" x2="639.70" y2="116.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
-<text x="821.00" y="116" text-anchor="end" font-size="18" font-weight="700" fill="#244abe">+0,770 $</text>
-<text x="24.00" y="176" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Жен. − контроль</text>
-<line x1="343.52" y1="170.00" x2="527.40" y2="170.00" stroke="#244abe" stroke-width="3" stroke-linecap="round"/>
-<circle cx="435.46" cy="170" r="7" fill="#244abe" stroke="white" stroke-width="2"/>
-<line x1="343.52" y1="164.00" x2="343.52" y2="176.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
-<line x1="527.40" y1="164.00" x2="527.40" y2="176.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
-<text x="821.00" y="176" text-anchor="end" font-size="18" font-weight="700" fill="#244abe">+0,424 $</text>
-<text x="24.00" y="236" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Муж. − жен.</text>
-<line x1="299.58" y1="230.00" x2="524.78" y2="230.00" stroke="#b64119" stroke-width="3" stroke-linecap="round"/>
-<circle cx="412.18" cy="230" r="7" fill="#b64119" stroke="white" stroke-width="2"/>
-<line x1="299.58" y1="224.00" x2="299.58" y2="236.00" stroke="#b64119" stroke-width="2" stroke-linecap="round"/>
-<line x1="524.78" y1="224.00" x2="524.78" y2="236.00" stroke="#b64119" stroke-width="2" stroke-linecap="round"/>
-<text x="821.00" y="236" text-anchor="end" font-size="18" font-weight="700" fill="#b64119">+0,345 $</text>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 850 455" width="850" height="455" font-family="Arial, sans-serif"><title>Конверсия и разница выручки в эксперименте Hillstrom</title><desc>Для прямого сравнения писем интервал выручки включает ноль.</desc><rect width="850" height="455" rx="14" fill="#ffffff"/>
+<rect width="850" height="66" rx="14" fill="#16263b"/>
+<rect y="38" width="850" height="28" fill="#16263b"/>
+<text x="26.00" y="42" text-anchor="start" font-size="23" font-weight="700" fill="white">Конверсия в покупку за 14 дней</text>
+<text x="824.00" y="41" text-anchor="end" font-size="16" font-weight="400" fill="#dce8ff">64 000 клиентов   ·   578 покупателей</text>
+<text x="26.00" y="106" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Мужской ассортимент</text>
+<line x1="238.00" y1="100.00" x2="578.00" y2="100.00" stroke="#eff3f9" stroke-width="14" stroke-linecap="round"/>
+<line x1="238.00" y1="100.00" x2="578.00" y2="100.00" stroke="#244abe" stroke-width="14" stroke-linecap="round"/>
+<text x="690.00" y="106" text-anchor="end" font-size="19" font-weight="700" fill="#18273b">1,253%</text>
+<text x="824.00" y="106" text-anchor="end" font-size="15" font-weight="400" fill="#50627a">267 из 21 307</text>
+<text x="26.00" y="148" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Женский ассортимент</text>
+<line x1="238.00" y1="142.00" x2="578.00" y2="142.00" stroke="#eff3f9" stroke-width="14" stroke-linecap="round"/>
+<line x1="238.00" y1="142.00" x2="477.77" y2="142.00" stroke="#6384de" stroke-width="14" stroke-linecap="round"/>
+<text x="690.00" y="148" text-anchor="end" font-size="19" font-weight="700" fill="#18273b">0,884%</text>
+<text x="824.00" y="148" text-anchor="end" font-size="15" font-weight="400" fill="#50627a">189 из 21 387</text>
+<text x="26.00" y="190" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Без письма</text>
+<line x1="238.00" y1="184.00" x2="578.00" y2="184.00" stroke="#eff3f9" stroke-width="14" stroke-linecap="round"/>
+<line x1="238.00" y1="184.00" x2="393.36" y2="184.00" stroke="#50627a" stroke-width="14" stroke-linecap="round"/>
+<text x="690.00" y="190" text-anchor="end" font-size="19" font-weight="700" fill="#18273b">0,573%</text>
+<text x="824.00" y="190" text-anchor="end" font-size="15" font-weight="400" fill="#50627a">122 из 21 306</text>
+<line x1="26.00" y1="217.00" x2="824.00" y2="217.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="26.00" y="253" text-anchor="start" font-size="22" font-weight="700" fill="#18273b">Разница выручки на клиента, $</text>
+<text x="824.00" y="252" text-anchor="end" font-size="16" font-weight="400" fill="#50627a">Одновременные 95% ДИ Бонферрони</text>
+<line x1="234.00" y1="271.00" x2="234.00" y2="415.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="234.00" y="438" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">−0,3</text>
+<line x1="303.00" y1="271.00" x2="303.00" y2="415.00" stroke="#8597b0" stroke-width="2" stroke-linecap="round"/>
+<text x="303.00" y="438" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,0</text>
+<line x1="372.00" y1="271.00" x2="372.00" y2="415.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="372.00" y="438" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,3</text>
+<line x1="441.00" y1="271.00" x2="441.00" y2="415.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="441.00" y="438" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,6</text>
+<line x1="510.00" y1="271.00" x2="510.00" y2="415.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="510.00" y="438" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,9</text>
+<line x1="579.00" y1="271.00" x2="579.00" y2="415.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="579.00" y="438" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">1,2</text>
+<text x="26.00" y="300" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Мужское − контроль</text>
+<line x1="400.09" y1="294.00" x2="560.04" y2="294.00" stroke="#244abe" stroke-width="3" stroke-linecap="round"/>
+<circle cx="480.06" cy="294" r="7" fill="#244abe" stroke="white" stroke-width="2"/>
+<line x1="400.09" y1="288.00" x2="400.09" y2="300.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
+<line x1="560.04" y1="288.00" x2="560.04" y2="300.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
+<text x="674.00" y="300" text-anchor="end" font-size="18" font-weight="700" fill="#244abe">+0,770</text>
+<text x="824.00" y="299" text-anchor="end" font-size="14" font-weight="400" fill="#50627a">[+0,422 … +1,118]</text>
+<text x="26.00" y="349" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Женское − контроль</text>
+<line x1="328.85" y1="343.00" x2="472.38" y2="343.00" stroke="#244abe" stroke-width="3" stroke-linecap="round"/>
+<circle cx="400.61" cy="343" r="7" fill="#244abe" stroke="white" stroke-width="2"/>
+<line x1="328.85" y1="337.00" x2="328.85" y2="349.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
+<line x1="472.38" y1="337.00" x2="472.38" y2="349.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
+<text x="674.00" y="349" text-anchor="end" font-size="18" font-weight="700" fill="#244abe">+0,424</text>
+<text x="824.00" y="348" text-anchor="end" font-size="14" font-weight="400" fill="#50627a">[+0,112 … +0,736]</text>
+<text x="26.00" y="398" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Мужское − женское</text>
+<line x1="294.56" y1="392.00" x2="470.33" y2="392.00" stroke="#b64119" stroke-width="3" stroke-linecap="round"/>
+<circle cx="382.45" cy="392" r="7" fill="#b64119" stroke="white" stroke-width="2"/>
+<line x1="294.56" y1="386.00" x2="294.56" y2="398.00" stroke="#b64119" stroke-width="2" stroke-linecap="round"/>
+<line x1="470.33" y1="386.00" x2="470.33" y2="398.00" stroke="#b64119" stroke-width="2" stroke-linecap="round"/>
+<text x="674.00" y="398" text-anchor="end" font-size="18" font-weight="700" fill="#b64119">+0,345</text>
+<text x="824.00" y="397" text-anchor="end" font-size="14" font-weight="400" fill="#50627a">[−0,037 … +0,728]</text>
 </svg>

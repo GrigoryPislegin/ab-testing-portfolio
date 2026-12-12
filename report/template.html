@@ -158,6 +158,26 @@ el('save').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
  a.download='hillstrom-scenario.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
+function rollout(){
+ const c=data.checkout, strict=el('strict').checked;
+ const lift=strict?c.lower:c.estimate;
+ const passed=c.launch && (!strict || c.lower>=c.minimum);
+ const points=v=>fmt(v)+' п. п.';
+ stats('rollout',[
+  [strict?'Нижняя граница оплат':'Оценка роста оплат',points(lift),'Цель ≥ '+points(c.minimum)],
+  ['Верхняя граница отмен',points(c.upper_harm),'Предел < '+points(c.limit)],
+  ['Решение',passed?'Запускать поэтапно':'Отложить запуск']
+ ]);
+}
+function traffic(){
+ const scenario=data.cuped[el('weak').checked?'weak':'strong'];
+ const methods=[['raw','Без коррекции'],['cuped','CUPED'],['strata','Постстратификация']];
+ stats('traffic',methods.map(([key,label])=>{
+  const gain=scenario[key], people=Math.ceil(scenario.n*(1-gain));
+  const effect=gain<0?'Больше на ':'Экономия ';
+  return [label,fmt(people,0),key==='raw'?'Базовый объём':effect+fmt(Math.abs(100*gain))+'%'];
+ }));
+}
 function days(){
  const d=el('day').valueAsNumber; el('dayLabel').textContent=d;
  stats('wins',['В конце','Три проверки','Каждый день'].map((s,i)=>[s,data.stops[i][d-1]]));
@@ -167,7 +187,8 @@ function sensitivity(){
  stats('bias',[['После подбора',(effect>0?'+':'')+fmt(effect)+' п. п.'],['Истинный эффект','+4,00 п. п.'],['Максимум |SMD|',fmt(balance,4)]]);
 }
 el('day').oninput=days;el('hiddenFactor').onchange=sensitivity;
-recalc();days();sensitivity();
+el('strict').onchange=rollout;el('weak').onchange=traffic;
+recalc();rollout();traffic();days();sensitivity();
 </script>
 </body>
 </html>

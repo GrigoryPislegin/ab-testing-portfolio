@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 850 306" width="850" height="306" font-family="Arial, sans-serif"><title>Баланс клиентов до и после подбора пар</title><desc>Модуль стандартизованной разницы средних. Оранжевый — до, синий — после. Ориентир баланса 0,1.</desc><rect width="850" height="306" rx="14" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 850 448" width="850" height="448" font-family="Arial, sans-serif"><title>Баланс клиентов до и после подбора пар</title><desc>Модуль стандартизованной разницы средних. Оранжевый — до, синий — после. Ориентир баланса 0,1.</desc><rect width="850" height="448" rx="14" fill="#ffffff"/>
 <text x="24.00" y="34" text-anchor="start" font-size="22" font-weight="700" fill="#18273b">Баланс клиентов до и после подбора пар</text>
 <text x="24.00" y="60" text-anchor="start" font-size="14" font-weight="400" fill="#50627a">Модуль стандартизованной разницы средних. Оранжевый — до, синий — после. Ориентир баланса 0,1.</text>
 <line x1="222.00" y1="81.00" x2="222.00" y2="261.00" stroke="#9aabbe" stroke-width="2" stroke-linecap="round"/>
@@ -29,4 +29,17 @@
 <circle cx="432.01" cy="230" r="7" fill="#b64119" stroke="white" stroke-width="2"/>
 <circle cx="225.62" cy="230" r="7" fill="#244abe" stroke="white" stroke-width="2"/>
 <text x="821.00" y="235" text-anchor="end" font-size="16" font-weight="400" fill="#18273b">0,475 → 0,008</text>
+<line x1="24.00" y1="305.00" x2="821.00" y2="305.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="24.00" y="338" text-anchor="start" font-size="20" font-weight="700" fill="#18273b">Эффект промокода, п. п.</text>
+<text x="485.00" y="338" text-anchor="end" font-size="16" font-weight="400" fill="#50627a">До подбора</text>
+<text x="650.00" y="338" text-anchor="end" font-size="16" font-weight="400" fill="#50627a">После подбора</text>
+<text x="815.00" y="338" text-anchor="end" font-size="16" font-weight="400" fill="#50627a">Задано</text>
+<text x="24.00" y="380" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Все факторы известны</text>
+<text x="485.00" y="380" text-anchor="end" font-size="18" font-weight="400" fill="#18273b">−7,53</text>
+<text x="650.00" y="380" text-anchor="end" font-size="18" font-weight="700" fill="#244abe">+4,33</text>
+<text x="815.00" y="380" text-anchor="end" font-size="18" font-weight="400" fill="#18273b">+4,00</text>
+<text x="24.00" y="420" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Скрыт риск оттока</text>
+<text x="485.00" y="420" text-anchor="end" font-size="18" font-weight="400" fill="#18273b">−15,31</text>
+<text x="650.00" y="420" text-anchor="end" font-size="18" font-weight="700" fill="#b64119">−7,05</text>
+<text x="815.00" y="420" text-anchor="end" font-size="18" font-weight="400" fill="#18273b">+4,00</text>
 </svg>

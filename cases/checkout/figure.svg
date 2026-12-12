@@ -1,31 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 850 246" width="850" height="246" font-family="Arial, sans-serif"><title>Гостевой чекаут против обязательной регистрации</title><desc>Разницы в процентных пунктах с 95% ДИ. Вертикальная черта внизу — предел роста отмен (+0,4 п. п.).</desc><rect width="850" height="246" rx="14" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 850 292" width="850" height="292" font-family="Arial, sans-serif"><title>Гостевой чекаут против обязательной регистрации</title><desc>Изменение в процентных пунктах. Точки показывают оценку эффекта, отрезки — 95% интервалы.</desc><rect width="850" height="292" rx="14" fill="#ffffff"/>
 <text x="24.00" y="34" text-anchor="start" font-size="22" font-weight="700" fill="#18273b">Гостевой чекаут против обязательной регистрации</text>
-<text x="24.00" y="60" text-anchor="start" font-size="14" font-weight="400" fill="#50627a">Разницы в процентных пунктах с 95% ДИ. Вертикальная черта внизу — предел роста отмен (+0,4 п. п.).</text>
-<line x1="222.00" y1="81.00" x2="222.00" y2="201.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
-<text x="222.00" y="225" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">−0,5</text>
-<line x1="295.67" y1="81.00" x2="295.67" y2="201.00" stroke="#9aabbe" stroke-width="2" stroke-linecap="round"/>
-<text x="295.67" y="225" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,0</text>
-<line x1="369.33" y1="81.00" x2="369.33" y2="201.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
-<text x="369.33" y="225" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,5</text>
-<line x1="443.00" y1="81.00" x2="443.00" y2="201.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
-<text x="443.00" y="225" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">1,0</text>
-<line x1="516.67" y1="81.00" x2="516.67" y2="201.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
-<text x="516.67" y="225" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">1,5</text>
-<line x1="590.33" y1="81.00" x2="590.33" y2="201.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
-<text x="590.33" y="225" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">2,0</text>
-<line x1="664.00" y1="81.00" x2="664.00" y2="201.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
-<text x="664.00" y="225" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">2,5</text>
-<text x="24.00" y="116" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Оплата за сутки</text>
-<line x1="372.16" y1="110.00" x2="620.55" y2="110.00" stroke="#244abe" stroke-width="3" stroke-linecap="round"/>
-<circle cx="496.36" cy="110" r="7" fill="#244abe" stroke="white" stroke-width="2"/>
-<line x1="372.16" y1="104.00" x2="372.16" y2="116.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
-<line x1="620.55" y1="104.00" x2="620.55" y2="116.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
-<text x="821.00" y="116" text-anchor="end" font-size="18" font-weight="700" fill="#244abe">+1,362 п. п.</text>
-<text x="24.00" y="176" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Отмена за неделю</text>
-<line x1="239.07" y1="170.00" x2="321.74" y2="170.00" stroke="#b64119" stroke-width="3" stroke-linecap="round"/>
-<circle cx="280.40" cy="170" r="7" fill="#b64119" stroke="white" stroke-width="2"/>
-<line x1="239.07" y1="164.00" x2="239.07" y2="176.00" stroke="#b64119" stroke-width="2" stroke-linecap="round"/>
-<line x1="321.74" y1="164.00" x2="321.74" y2="176.00" stroke="#b64119" stroke-width="2" stroke-linecap="round"/>
-<text x="821.00" y="176" text-anchor="end" font-size="18" font-weight="700" fill="#b64119">−0,104 п. п.</text>
-<line x1="354.60" y1="151.00" x2="354.60" y2="189.00" stroke="#b64119" stroke-width="3" stroke-linecap="round"/>
+<text x="24.00" y="60" text-anchor="start" font-size="14" font-weight="400" fill="#50627a">Изменение в процентных пунктах. Точки показывают оценку эффекта, отрезки — 95% интервалы.</text>
+<line x1="222.00" y1="81.00" x2="222.00" y2="247.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="222.00" y="271" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">−0,5</text>
+<line x1="295.67" y1="81.00" x2="295.67" y2="247.00" stroke="#9aabbe" stroke-width="2" stroke-linecap="round"/>
+<text x="295.67" y="271" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,0</text>
+<line x1="369.33" y1="81.00" x2="369.33" y2="247.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="369.33" y="271" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,5</text>
+<line x1="443.00" y1="81.00" x2="443.00" y2="247.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="443.00" y="271" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">1,0</text>
+<line x1="516.67" y1="81.00" x2="516.67" y2="247.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="516.67" y="271" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">1,5</text>
+<line x1="590.33" y1="81.00" x2="590.33" y2="247.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="590.33" y="271" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">2,0</text>
+<line x1="664.00" y1="81.00" x2="664.00" y2="247.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="664.00" y="271" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">2,5</text>
+<text x="24.00" y="135" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Оплата за сутки</text>
+<line x1="472.47" y1="112.00" x2="472.47" y2="148.00" stroke="#b64119" stroke-width="3" stroke-linecap="round"/>
+<text x="472.47" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#b64119">Цель +1,20</text>
+<line x1="372.16" y1="130.00" x2="620.55" y2="130.00" stroke="#244abe" stroke-width="3" stroke-linecap="round"/>
+<circle cx="496.36" cy="130" r="7" fill="#244abe" stroke="white" stroke-width="2"/>
+<line x1="372.16" y1="124.00" x2="372.16" y2="136.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
+<line x1="620.55" y1="124.00" x2="620.55" y2="136.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
+<text x="821.00" y="136" text-anchor="end" font-size="18" font-weight="700" fill="#18273b">+1,36 п. п.</text>
+<text x="24.00" y="220" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Отмена за неделю</text>
+<line x1="354.60" y1="197.00" x2="354.60" y2="233.00" stroke="#b64119" stroke-width="3" stroke-linecap="round"/>
+<text x="354.60" y="189" text-anchor="middle" font-size="15" font-weight="700" fill="#b64119">Предел +0,40</text>
+<line x1="239.07" y1="215.00" x2="321.74" y2="215.00" stroke="#244abe" stroke-width="3" stroke-linecap="round"/>
+<circle cx="280.40" cy="215" r="7" fill="#244abe" stroke="white" stroke-width="2"/>
+<line x1="239.07" y1="209.00" x2="239.07" y2="221.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
+<line x1="321.74" y1="209.00" x2="321.74" y2="221.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
+<text x="821.00" y="221" text-anchor="end" font-size="18" font-weight="700" fill="#18273b">−0,10 п. п.</text>
 </svg>
