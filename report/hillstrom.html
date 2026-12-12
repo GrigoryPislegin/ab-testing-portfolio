@@ -1,0 +1,11 @@
+<section class="tool">
+  <h2>Окупятся ли 1 000 отправок?</h2>
+  <p>Меняйте допущения. Выручка на клиента взята из эксперимента. Маржа и цена письма заданы для примера.</p>
+  <div class="inputs">
+    <label>Маржа, % <input id="margin" type="number" min="0" max="100" step="any" value="40" required></label>
+    <label>Цена письма, ¢ <input id="cost" type="number" min="0" max="10000" step="any" value="10" required></label>
+    <button id="save">Сохранить расчёт ↓</button>
+  </div>
+  <output id="profit" aria-live="polite"></output>
+  <p class="hint">Суммы в долларах после вычета цены отправки. В скобках указан диапазон на основе совместных интервалов выручки. В записке ниже сохранён исходный сценарий.</p>
+</section>

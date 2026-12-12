@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>A/B-тесты и продуктовые решения · Григорий Пислегин</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17263b;--blue:#234ab6;--mute:#4e6178;--edge:#d7deea;--sky:#e5edfe}
+body{margin:0;color:var(--ink);background:#f5f6f9;font:17px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #bc480e;outline-offset:3px}
+main,.brand,nav{max-width:1060px;margin:auto;padding:0 36px}
+header{background:#16263b;color:white}
+.brand,.lead,footer,.inputs,nav,.stats{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{padding-top:21px;padding-bottom:21px}
+.brand a{color:white;text-decoration:none;font-weight:650}
+.brand small{color:#d5dff2;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:24px auto 10px}
+nav a,.tool button{display:inline-block;line-height:1.4;text-align:center;padding:11px 6px;border-radius:12px;background:#e6eaf2;color:#233854;text-decoration:none;cursor:pointer}
+nav a{font-size:16px;font-weight:600}
+nav span{font-size:12px;font-weight:500;opacity:.85;margin-right:6px}
+nav a:hover{background:#d7dfee}
+nav a[aria-current],button{background:var(--blue);color:white}
+main{padding-bottom:42px}
+.lead{padding:24px 0 25px;gap:32px}
+.lead>div{max-width:705px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:1.4px;text-transform:uppercase}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,4.2vw,52px);line-height:1.06;letter-spacing:-.043em;font-weight:680;max-width:15em;margin:12px 0 18px;text-wrap:balance}
+.lead p:not(.eyebrow){font-size:18px;line-height:1.5}
+aside{flex:0 0 245px;border-left:2px solid #aebfe4;padding:8px 0 8px 24px;color:var(--mute);font-size:16px;line-height:1.28}
+aside b{display:block;color:var(--blue);font-size:clamp(32px,3.8vw,46px);letter-spacing:-.04em;margin-bottom:8px;white-space:nowrap;line-height:1.1}
+.scroll{overflow:auto;max-width:100%;border:1px solid var(--edge);background:white;border-radius:16px}
+.figure svg{display:block;width:100%;min-width:714px;height:auto}
+.tool{background:var(--sky);padding:24px 30px;border-radius:16px;margin:20px 0 30px}
+h2{font-size:26px;line-height:1.22;letter-spacing:-.023em;margin-bottom:12px}
+.tool p{margin:10px 0 0}
+.tool .hint{font-size:14px;color:var(--mute)}
+.inputs{flex-wrap:wrap;justify-content:flex-start;margin:18px 0 14px;gap:16px}
+input,button{font:inherit;accent-color:var(--blue)}
+input[type=number]{background:white;padding:8px 9px;width:91px;border:1px solid #9cadca;border-radius:9px;margin-left:6px;color:var(--ink)}
+input[type=number]:invalid{border:2px solid #aa3716}
+input[type=range]{width:100%;margin:16px 0}
+input[type=checkbox]{width:19px;height:19px;vertical-align:middle}
+.tool button{padding:11px 18px;background:var(--blue);border:none;color:white;font-size:15px;font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+.stats{align-items:flex-start;justify-content:flex-start;gap:18px;margin-top:16px;flex-wrap:wrap}
+.stats div{flex:1;min-width:155px}
+.stats b{display:block;font-size:26px;line-height:1.3;color:#193e9e}
+.stats small{display:block;color:var(--mute)}
+output{display:block}
+.body{max-width:895px;margin:0 auto}
+.body h2{margin-top:37px}
+.body p,.body .scroll,.body pre{margin:14px 0}
+.body li{padding-left:5px;margin:9px 0}
+.body ol,.body ul{padding-left:24px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.35}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--edge);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{background:#edf1f8}
+pre,code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:#e5eaf1;border-radius:5px;padding:2px 4px}
+pre{padding:16px;overflow:auto}
+footer{border-top:1px solid var(--edge);padding-top:20px;margin-top:38px;font-size:15px}
+footer a{text-decoration:none}
+@media(max-width:800px){
+main,.brand,nav{padding-left:20px;padding-right:20px}
+.lead{display:block}
+aside{margin-top:18px;padding:0 0 0 12px;display:flex;align-items:center;gap:14px;font-size:15px}
+aside b{margin:0}
+nav{grid-template-columns:repeat(3,1fr);margin:14px auto 0}
+nav a{font-size:14px}
+nav span{display:none}
+.brand{display:block;padding-top:14px;padding-bottom:14px}
+.brand small{display:block}
+.tool{padding:20px}
+.lead p:not(.eyebrow),body{font-size:16px}
+.figure svg{min-width:670px}
+.figure:before,.body .scroll:before{content:"Прокрутите вправо для просмотра →";font-size:12px;display:block;margin:10px 16px 0;color:var(--mute)}
+.inputs label{display:flex;justify-content:space-between;align-items:center;width:100%}
+h2{font-size:23px}
+}
+@media(max-width:380px){nav{grid-template-columns:repeat(2,1fr)}aside{display:block}aside b{margin-bottom:5px}}
+@page{size:A4;margin:13mm}
+@media print{
+nav,button,footer,.tool button,.up,.scroll:before,.figure:before,.body .scroll:before{display:none!important}
+article[hidden],article{display:block!important;break-before:page}
+article:first-child{break-before:auto}
+.brand,.lead,main{max-width:none;margin:0;padding:0}
+body,header,.brand a,.brand small{background:white;color:black;font-size:10pt;line-height:1.38}
+.lead{margin:10pt 0;display:block}
+.lead p:not(.eyebrow),.eyebrow,aside,.tool p,.tool .hint{font-size:10pt}
+h1{font-size:22pt;margin:5pt 0;max-width:none}
+aside{border:none;padding:0;margin:6pt 0}aside b{font-size:13pt;display:inline;margin-right:10pt}
+h2,.body h2{font-size:14pt;margin:12pt 0 6pt;break-after:avoid}
+.scroll,.tool,pre,table{break-inside:avoid;overflow:visible}
+.figure svg{width:100%;min-width:0}
+.tool{padding:12px;margin:12px 0}
+.stats b{font-size:12pt}
+.body p,.body .scroll{margin:5pt 0}
+th,td{font-size:8pt;white-space:normal;padding:4pt}
+code,pre{font-size:8pt}
+a{color:inherit}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="brand"><a href="#hillstrom">A/B-тесты и продуктовые решения</a><small>Григорий Пислегин · 12 декабря 2026</small></div></header>
+<nav aria-label="Выбрать кейс"><a href="#hillstrom"><span>01</span> Рассылки</a><a href="#checkout"><span>02</span> Чекаут</a><a href="#cuped"><span>03</span> CUPED</a><a href="#stopping"><span>04</span> Остановка</a><a href="#matching"><span>05</span> Промокоды</a></nav>
+<main>
+        <article id="hillstrom">
+          <div class="lead">
+            <div><p class="eyebrow">Реальный эксперимент · 64 000 клиентов</p>
+            <h1>Какое письмо приносит больше покупок?</h1><p><strong>Для следующего теста я выбрал бы письмо с мужским ассортиментом.</strong> В эксперименте Hillstrom оно дало на 6,8 покупателя больше на 1 000 клиентов относительно контроля и на 3,7 больше, чем второе письмо. По выручке на клиента уверенно выбрать одно из двух писем пока нельзя.</p>
+</div>
+            <aside><b>+6,8</b>Покупатели на 1 000 клиентов</aside>
+          </div>
+          <div class="figure scroll" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 850 306" width="850" height="306" font-family="Arial, sans-serif"><title>Дополнительная выручка на клиента, $</title><desc>Точки показывают разницу средних. Интервалы Бонферрони совместно покрывают три разницы с уровнем 95%.</desc><rect width="850" height="306" rx="14" fill="#ffffff"/>
+<text x="24.00" y="34" text-anchor="start" font-size="22" font-weight="700" fill="#18273b">Дополнительная выручка на клиента, $</text>
+<text x="24.00" y="60" text-anchor="start" font-size="14" font-weight="400" fill="#50627a">Точки показывают разницу средних. Интервалы Бонферрони совместно покрывают три разницы с уровнем 95%.</text>
+<line x1="222.00" y1="81.00" x2="222.00" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="222.00" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">−0,3</text>
+<line x1="310.40" y1="81.00" x2="310.40" y2="261.00" stroke="#9aabbe" stroke-width="2" stroke-linecap="round"/>
+<text x="310.40" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,0</text>
+<line x1="398.80" y1="81.00" x2="398.80" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="398.80" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,3</text>
+<line x1="487.20" y1="81.00" x2="487.20" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="487.20" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,6</text>
+<line x1="575.60" y1="81.00" x2="575.60" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="575.60" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,9</text>
+<line x1="664.00" y1="81.00" x2="664.00" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="664.00" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">1,2</text>
+<text x="24.00" y="116" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Муж. − контроль</text>
+<line x1="434.78" y1="110.00" x2="639.70" y2="110.00" stroke="#244abe" stroke-width="3" stroke-linecap="round"/>
+<circle cx="537.24" cy="110" r="7" fill="#244abe" stroke="white" stroke-width="2"/>
+<line x1="434.78" y1="104.00" x2="434.78" y2="116.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
+<line x1="639.70" y1="104.00" x2="639.70" y2="116.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
+<text x="821.00" y="116" text-anchor="end" font-size="18" font-weight="700" fill="#244abe">+0,770 $</text>
+<text x="24.00" y="176" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Жен. − контроль</text>
+<line x1="343.52" y1="170.00" x2="527.40" y2="170.00" stroke="#244abe" stroke-width="3" stroke-linecap="round"/>
+<circle cx="435.46" cy="170" r="7" fill="#244abe" stroke="white" stroke-width="2"/>
+<line x1="343.52" y1="164.00" x2="343.52" y2="176.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
+<line x1="527.40" y1="164.00" x2="527.40" y2="176.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
+<text x="821.00" y="176" text-anchor="end" font-size="18" font-weight="700" fill="#244abe">+0,424 $</text>
+<text x="24.00" y="236" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Муж. − жен.</text>
+<line x1="299.58" y1="230.00" x2="524.78" y2="230.00" stroke="#b64119" stroke-width="3" stroke-linecap="round"/>
+<circle cx="412.18" cy="230" r="7" fill="#b64119" stroke="white" stroke-width="2"/>
+<line x1="299.58" y1="224.00" x2="299.58" y2="236.00" stroke="#b64119" stroke-width="2" stroke-linecap="round"/>
+<line x1="524.78" y1="224.00" x2="524.78" y2="236.00" stroke="#b64119" stroke-width="2" stroke-linecap="round"/>
+<text x="821.00" y="236" text-anchor="end" font-size="18" font-weight="700" fill="#b64119">+0,345 $</text>
+</svg>
+</div>
+          <section class="tool">
+  <h2>Окупятся ли 1 000 отправок?</h2>
+  <p>Меняйте допущения. Выручка на клиента взята из эксперимента. Маржа и цена письма заданы для примера.</p>
+  <div class="inputs">
+    <label>Маржа, % <input id="margin" type="number" min="0" max="100" step="any" value="40" required></label>
+    <label>Цена письма, ¢ <input id="cost" type="number" min="0" max="10000" step="any" value="10" required></label>
+    <button id="save">Сохранить расчёт ↓</button>
+  </div>
+  <output id="profit" aria-live="polite"></output>
+  <p class="hint">Суммы в долларах после вычета цены отправки. В скобках указан диапазон на основе совместных интервалов выручки. В записке ниже сохранён исходный сценарий.</p>
+</section>
+
+          <div class="body"><h2>Откуда берётся вывод</h2>
+<p>В 2008 году ретейлер случайно распределил 64 000 клиентов с покупками за предыдущий год в три группы. Единица анализа — клиент. Считаю покупку за следующие две недели у всех назначенных в группу, включая тех, кто не заходил на сайт. Названия писем обозначают ассортимент. Пол покупателей в данных не указан.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Группа</th>
+<th style="text-align:right">Клиенты</th>
+<th style="text-align:right">Купили</th>
+<th style="text-align:right">Конверсия</th>
+<th style="text-align:right">Выручка на клиента</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Без письма</td>
+<td style="text-align:right">21 306</td>
+<td style="text-align:right">122</td>
+<td style="text-align:right">0,573%</td>
+<td style="text-align:right">$0,653</td>
+</tr>
+<tr>
+<td>Мужской ассортимент</td>
+<td style="text-align:right">21 307</td>
+<td style="text-align:right">267</td>
+<td style="text-align:right">1,253%</td>
+<td style="text-align:right">$1,423</td>
+</tr>
+<tr>
+<td>Женский ассортимент</td>
+<td style="text-align:right">21 387</td>
+<td style="text-align:right">189</td>
+<td style="text-align:right">0,884%</td>
+<td style="text-align:right">$1,077</td>
+</tr>
+</tbody>
+</table></div>
+<p>Проверка пропорций групп 1∶1∶1 даёт p = 0,904. Во всех строках покупка согласуется с положительными тратами. Уникальность клиентов по идентификатору проверить нельзя, его нет в выгрузке.</p>
+<h2>Как учтены три сравнения</h2>
+<p>Основная метрика — конверсия. Для каждой пары применён двусторонний z-тест долей с общей оценкой дисперсии при нулевой гипотезе. Для трёх p-значений одной семьи применена поправка Холма с уровнем 5%. Обычные 95% интервалы разности долей рассчитаны отдельно для каждой пары без поправки, поэтому решения принимаю по последнему столбцу.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Первое минус второе</th>
+<th style="text-align:right">Эффект, п. п.</th>
+<th style="text-align:right">95% ДИ, п. п.</th>
+<th style="text-align:right">p</th>
+<th style="text-align:right">p Холма</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Мужское − контроль</td>
+<td style="text-align:right">+0,681</td>
+<td style="text-align:right">[0,500, 0,861]</td>
+<td style="text-align:right">1,52 × 10⁻¹³</td>
+<td style="text-align:right">4,57 × 10⁻¹³</td>
+</tr>
+<tr>
+<td>Женское − контроль</td>
+<td style="text-align:right">+0,311</td>
+<td style="text-align:right">[0,150, 0,472]</td>
+<td style="text-align:right">0,000157</td>
+<td style="text-align:right">0,000314</td>
+</tr>
+<tr>
+<td>Мужское − женское</td>
+<td style="text-align:right">+0,369</td>
+<td style="text-align:right">[0,174, 0,564]</td>
+<td style="text-align:right">0,000205</td>
+<td style="text-align:right">0,000314</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Сколько можно заплатить за письмо</h2>
+<p>Выручка на клиента включает нули. Медиана во всех группах равна $0, максимум составляет $499. Покупку совершили только 578 клиентов, поэтому разница в долларах чувствительна к крупным заказам. Для этой вторичной метрики показываю отдельную семью из трёх одновременных интервалов Бонферрони с общим уровнем 95% на основе нормального приближения. Единого контроля ошибки сразу по всем шести оценкам здесь нет.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Сравнение</th>
+<th style="text-align:right">Δ выручки</th>
+<th style="text-align:right">Совместный ДИ</th>
+<th style="text-align:right">Предел затрат при марже 40%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Мужское − контроль</td>
+<td style="text-align:right">+$0,770</td>
+<td style="text-align:right">[$0,422, $1,118]</td>
+<td style="text-align:right">$0,308</td>
+</tr>
+<tr>
+<td>Женское − контроль</td>
+<td style="text-align:right">+$0,424</td>
+<td style="text-align:right">[$0,112, $0,736]</td>
+<td style="text-align:right">$0,170</td>
+</tr>
+<tr>
+<td>Мужское − женское</td>
+<td style="text-align:right">+$0,345</td>
+<td style="text-align:right">[−$0,037, $0,728]</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Предел затрат на одно письмо равен дополнительной выручке на клиента, умноженной на маржу. <strong>При условных 40% и цене $0,10</strong> оценка дополнительной прибыли на 1 000 отправок составляет $208 и $70 соответственно. Нижние границы с учётом неопределённости равны +$69 и −$55. При таком бюджете только первый вариант сохраняет положительную оценку по нижней границе. Фиксированные затраты, долгосрочные отписки и различия в марже не учтены.</p>
+<p>Без поправки 95% ДИ разницы выручки между письмами был бы от +$0,033 до +$0,658. После учёта трёх сравнений интервал включает ноль. Если цель — прибыль, я бы на свежей аудитории заранее назначил прямое сравнение двух писем по маржинальному доходу на клиента и защитную метрику отписок. Перенос результата одной кампании 2008 года на текущий бизнес требует новой проверки.</p>
+<h2>Данные и воспроизведение</h2>
+<p><a href="https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html">Описание эксперимента Кевина Хиллстрома</a> · <a href="https://www.uplift-modeling.com/en/latest/_modules/sklift/datasets/datasets.html#fetch_hillstrom">Загрузчик scikit-uplift</a> · <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html">Поправка Холма</a></p>
+<p>Из корня проекта выполните <code>python -m portfolio hillstrom --fetch</code>. Архив из релиза scikit-uplift остаётся локально. Перед чтением проверяется SHA-256 по эталону в коде. MD5 исходного архива совпадает с опубликованным в scikit-uplift.</p>
+</div>
+          <footer><a href="https://github.com/GrigoryPislegin/ab-testing-portfolio/tree/main/cases/hillstrom">Код, методика и результаты на GitHub ↗</a>
+          <a href="#top" class="up">Наверх ↑</a></footer>
+        </article>
+        <article id="checkout">
+          <div class="lead">
+            <div><p class="eyebrow">Симуляция · 47 904 участника</p>
+            <h1>Стоит ли убирать регистрацию при оплате?</h1><p><strong>В симуляции гостевой чекаут проходит условия запуска.</strong> Доля оплат выросла на 1,36 п. п. Верхняя граница эффекта на отмены составила +0,18 п. п. при допустимых +0,40. Продуктовой команде я предложил бы поэтапный запуск с контролем возвратов и повторных заказов.</p>
+</div>
+            <aside><b>+1,36 п, п,</b>Рост доли оплат</aside>
+          </div>
+          <div class="figure scroll" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 850 246" width="850" height="246" font-family="Arial, sans-serif"><title>Гостевой чекаут против обязательной регистрации</title><desc>Разницы в процентных пунктах с 95% ДИ. Вертикальная черта внизу — предел роста отмен (+0,4 п. п.).</desc><rect width="850" height="246" rx="14" fill="#ffffff"/>
+<text x="24.00" y="34" text-anchor="start" font-size="22" font-weight="700" fill="#18273b">Гостевой чекаут против обязательной регистрации</text>
+<text x="24.00" y="60" text-anchor="start" font-size="14" font-weight="400" fill="#50627a">Разницы в процентных пунктах с 95% ДИ. Вертикальная черта внизу — предел роста отмен (+0,4 п. п.).</text>
+<line x1="222.00" y1="81.00" x2="222.00" y2="201.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="222.00" y="225" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">−0,5</text>
+<line x1="295.67" y1="81.00" x2="295.67" y2="201.00" stroke="#9aabbe" stroke-width="2" stroke-linecap="round"/>
+<text x="295.67" y="225" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,0</text>
+<line x1="369.33" y1="81.00" x2="369.33" y2="201.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="369.33" y="225" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,5</text>
+<line x1="443.00" y1="81.00" x2="443.00" y2="201.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="443.00" y="225" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">1,0</text>
+<line x1="516.67" y1="81.00" x2="516.67" y2="201.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="516.67" y="225" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">1,5</text>
+<line x1="590.33" y1="81.00" x2="590.33" y2="201.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="590.33" y="225" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">2,0</text>
+<line x1="664.00" y1="81.00" x2="664.00" y2="201.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="664.00" y="225" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">2,5</text>
+<text x="24.00" y="116" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Оплата за сутки</text>
+<line x1="372.16" y1="110.00" x2="620.55" y2="110.00" stroke="#244abe" stroke-width="3" stroke-linecap="round"/>
+<circle cx="496.36" cy="110" r="7" fill="#244abe" stroke="white" stroke-width="2"/>
+<line x1="372.16" y1="104.00" x2="372.16" y2="116.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
+<line x1="620.55" y1="104.00" x2="620.55" y2="116.00" stroke="#244abe" stroke-width="2" stroke-linecap="round"/>
+<text x="821.00" y="116" text-anchor="end" font-size="18" font-weight="700" fill="#244abe">+1,362 п. п.</text>
+<text x="24.00" y="176" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Отмена за неделю</text>
+<line x1="239.07" y1="170.00" x2="321.74" y2="170.00" stroke="#b64119" stroke-width="3" stroke-linecap="round"/>
+<circle cx="280.40" cy="170" r="7" fill="#b64119" stroke="white" stroke-width="2"/>
+<line x1="239.07" y1="164.00" x2="239.07" y2="176.00" stroke="#b64119" stroke-width="2" stroke-linecap="round"/>
+<line x1="321.74" y1="164.00" x2="321.74" y2="176.00" stroke="#b64119" stroke-width="2" stroke-linecap="round"/>
+<text x="821.00" y="176" text-anchor="end" font-size="18" font-weight="700" fill="#b64119">−0,104 п. п.</text>
+<line x1="354.60" y1="151.00" x2="354.60" y2="189.00" stroke="#b64119" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</div>
+
+          <div class="body"><h2>Протокол до генерации данных</h2>
+<ul>
+<li>При первом входе в оформление случайно назначаем пользователю A или B с вероятностью 50%. В A обязательна регистрация, в B можно продолжить гостем. Повторный вход сохраняет назначение.</li>
+<li>Для всех участников считаем оплату в течение 24 часов от первого входа и отмену оплаченного заказа за 7 суток от того же входа. Учитываем обе границы окон. Даже оплаченный позднее суток заказ может попасть в отмены. Все пользователи наблюдаются 7 полных суток.</li>
+<li>Ожидаемая конверсия в A равна 32%. Экономически интересный прирост и MDE для планирования составляют 1,2 п. п. Двусторонний тест при α = 5% и мощности 80% требует 23 952 человека на группу. Для отмен при базовых 2,5%, отсутствии истинного ухудшения и границе +0,4 п. п. нужно примерно 23 915 при одностороннем α = 2,5%.</li>
+<li>Фиксируем общий размер по большей оценке, <strong>47 904 участника</strong>. Плановая мощность относится к отдельным проверкам. Вероятность выполнить все условия запуска может быть ниже.</li>
+<li>Разрешаем запуск при p проверки пропорций групп (SRM) ≥ 0,001, положительной нижней границе 95% ДИ оплаты, точечной оценке прироста ≥ 1,2 п. п. и верхней границе 95% ДИ отмен &lt; 0,4 п. п.</li>
+</ul>
+<p>В симуляторе заложены +1,6 п. п. к оплате, ещё 2% участников платят на вторые сутки. Вероятность отмены среди оплат равна 7,3% в обеих группах. Принята модель с одним заказом на пользователя. Для нескольких заказов потребуется привязка оплат и отмен по идентификатору заказа.</p>
+<h2>Проверка разбиения и событий</h2>
+<p>До A/B провожу 1 000 независимых A/A по 10 000 участников с тем же способом назначения. При одинаковой вероятности оплаты 55 тестов дали p &lt; 0,05, при ожидании около 50 и стандартном отклонении 6,9. Один раз сработал порог SRM. Эта проверка оценивает генератор назначения и статистический тест. Границы SQL проверяются отдельно на маленьком наборе событий.</p>
+<p>За 14 дней набора сгенерировано 72 737 записей, включая повторы входа и дубли оплат. После 7 дней ожидания SQL возвращает всех 47 904 участников. Сравнение с 50/50 даёт p = 0,347. При тревоге SRM я бы приостановил интерпретацию, сверил назначения с логами, проверил потери по устройствам и версиям приложения. Удаление строк ради равных групп может скрыть причину перекоса.</p>
+<h2>Записка для продакта</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Показатель</th>
+<th style="text-align:right">A, 24 055 человек</th>
+<th style="text-align:right">B, 23 849 человек</th>
+<th style="text-align:right">B − A, п. п.</th>
+<th style="text-align:right">95% ДИ, п. п.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Оплата за 24 часа</td>
+<td style="text-align:right">7 807 (32,45%)</td>
+<td style="text-align:right">8 065 (33,82%)</td>
+<td style="text-align:right">+1,36</td>
+<td style="text-align:right">[+0,52, +2,21]</td>
+</tr>
+<tr>
+<td>Отмена за 7 суток</td>
+<td style="text-align:right">618 (2,57%)</td>
+<td style="text-align:right">588 (2,47%)</td>
+<td style="text-align:right">−0,10</td>
+<td style="text-align:right">[−0,38, +0,18]</td>
+</tr>
+</tbody>
+</table></div>
+<p>На 10 000 входов оценка даёт около 136 дополнительных оплат. Доверительный интервал допускает эффект ниже экономического порога. Если для окупаемости нужно с высокой уверенностью превысить +1,2 п. п., текущих данных недостаточно. Порог запуска здесь установлен по точечной оценке. Для отмен важна верхняя граница возможного ущерба.</p>
+<h2>Как повторить запрос</h2>
+<p>Выполните <code>python -m portfolio checkout --export-db</code> из корня проекта. При первом запуске появится локальная база, существующая база не перезаписывается. Для повторного расчёта без выгрузки уберите флаг. В консоли SQLite из корня проекта выполните следующие команды.</p>
+<pre><code class="language-sql">.open data/checkout.sqlite
+.parameter init
+.parameter set :as_of 1814400
+.read cases/checkout/metrics.sql
+</code></pre>
+<p><a href="https://www.microsoft.com/en-us/research/publication/diagnosing-sample-ratio-mismatch-in-online-controlled-experiments-a-taxonomy-and-rules-of-thumb-for-practitioners/">Исследование Microsoft о причинах SRM</a></p>
+</div>
+          <footer><a href="https://github.com/GrigoryPislegin/ab-testing-portfolio/tree/main/cases/checkout">Код, методика и результаты на GitHub ↗</a>
+          <a href="#top" class="up">Наверх ↑</a></footer>
+        </article>
+        <article id="cuped">
+          <div class="lead">
+            <div><p class="eyebrow">Симуляция · два сценария</p>
+            <h1>Когда история покупок экономит трафик?</h1><p><strong>При сильной связи прошлых и будущих трат CUPED сокращает расчётную потребность в трафике на 47%.</strong> При слабой связи экономия составляет около 0,02%. До запуска я бы проверил связь на исторических окнах той же длины и зафиксировал метод заранее.</p>
+</div>
+            <aside><b>47%</b>Экономия трафика при r ≈ 0,69</aside>
+          </div>
+          <div class="figure scroll" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 850 306" width="850" height="306" font-family="Arial, sans-serif"><title>Ширина 95% интервала для разницы выручки</title><desc>Синий — сильная связь с прошлыми тратами. Серый — слабая. Оба сценария по 60 000 клиентов, у. е.</desc><rect width="850" height="306" rx="14" fill="#ffffff"/>
+<text x="24.00" y="34" text-anchor="start" font-size="22" font-weight="700" fill="#18273b">Ширина 95% интервала для разницы выручки</text>
+<text x="24.00" y="60" text-anchor="start" font-size="14" font-weight="400" fill="#50627a">Синий — сильная связь с прошлыми тратами. Серый — слабая. Оба сценария по 60 000 клиентов, у. е.</text>
+<line x1="222.00" y1="81.00" x2="222.00" y2="261.00" stroke="#9aabbe" stroke-width="2" stroke-linecap="round"/>
+<text x="222.00" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0</text>
+<line x1="310.40" y1="81.00" x2="310.40" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="310.40" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">2</text>
+<line x1="398.80" y1="81.00" x2="398.80" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="398.80" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">4</text>
+<line x1="487.20" y1="81.00" x2="487.20" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="487.20" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">6</text>
+<line x1="575.60" y1="81.00" x2="575.60" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="575.60" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">8</text>
+<line x1="664.00" y1="81.00" x2="664.00" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="664.00" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">10</text>
+<text x="24.00" y="116" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Без коррекции</text>
+<line x1="222.00" y1="100.00" x2="602.21" y2="100.00" stroke="#244abe" stroke-width="9" stroke-linecap="round"/>
+<text x="800.00" y="105" text-anchor="end" font-size="16" font-weight="700" fill="#244abe">8,60</text>
+<line x1="222.00" y1="121.00" x2="621.70" y2="121.00" stroke="#50627a" stroke-width="9" stroke-linecap="round"/>
+<text x="800.00" y="126" text-anchor="end" font-size="16" font-weight="700" fill="#50627a">9,04</text>
+<text x="24.00" y="176" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">CUPED</text>
+<line x1="222.00" y1="160.00" x2="498.80" y2="160.00" stroke="#244abe" stroke-width="9" stroke-linecap="round"/>
+<text x="800.00" y="165" text-anchor="end" font-size="16" font-weight="700" fill="#244abe">6,26</text>
+<line x1="222.00" y1="181.00" x2="621.66" y2="181.00" stroke="#50627a" stroke-width="9" stroke-linecap="round"/>
+<text x="800.00" y="186" text-anchor="end" font-size="16" font-weight="700" fill="#50627a">9,04</text>
+<text x="24.00" y="236" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Постстратификация</text>
+<line x1="222.00" y1="220.00" x2="512.75" y2="220.00" stroke="#244abe" stroke-width="9" stroke-linecap="round"/>
+<text x="800.00" y="225" text-anchor="end" font-size="16" font-weight="700" fill="#244abe">6,58</text>
+<line x1="222.00" y1="241.00" x2="621.71" y2="241.00" stroke="#50627a" stroke-width="9" stroke-linecap="round"/>
+<text x="800.00" y="246" text-anchor="end" font-size="16" font-weight="700" fill="#50627a">9,04</text>
+</svg>
+</div>
+
+          <div class="body"><h2>Одинаковые пользователи для трёх методов</h2>
+<p>В двух симуляциях маркетплейс меняет блок рекомендаций. По 60 000 пользователей в каждой, разбиение 50/50. Покупки моделируются за 4 недели до старта и 2 недели эксперимента. Число покупок зависит от активности клиента, стоимость корзины имеет гамма-распределение. Для скорости сразу генерируется сумма чеков за окно. Сохраняются клиенты с нулевыми тратами.</p>
+<p>В B сумма покупок умножается на 1,025. При ожидаемых 200 у. е. в A истинный средний эффект составляет +5 у. е. В обоих сценариях распределение активности одинаково, меняется только её устойчивость во времени. В сильном сценарии среднее и медиана выручки за тест равны 201,55 и 120,80 у. е., в слабом — 202,91 и 119,87 у. е.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Связь</th>
+<th>Метод</th>
+<th style="text-align:right">Δ на клиента</th>
+<th style="text-align:right">95% ДИ</th>
+<th style="text-align:right">Ширина</th>
+<th style="text-align:right">Экономия</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>r = 0,686</td>
+<td>Разность средних</td>
+<td style="text-align:right">+9,48</td>
+<td style="text-align:right">[5,18, 13,78]</td>
+<td style="text-align:right">8,60</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td></td>
+<td>CUPED</td>
+<td style="text-align:right">+6,58</td>
+<td style="text-align:right">[3,45, 9,71]</td>
+<td style="text-align:right">6,26</td>
+<td style="text-align:right">47,00%</td>
+</tr>
+<tr>
+<td></td>
+<td>Постстратификация</td>
+<td style="text-align:right">+7,02</td>
+<td style="text-align:right">[3,73, 10,31]</td>
+<td style="text-align:right">6,58</td>
+<td style="text-align:right">41,52%</td>
+</tr>
+<tr>
+<td>r = 0,014</td>
+<td>Разность средних</td>
+<td style="text-align:right">+4,49</td>
+<td style="text-align:right">[−0,03, 9,01]</td>
+<td style="text-align:right">9,04</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td></td>
+<td>CUPED</td>
+<td style="text-align:right">+4,45</td>
+<td style="text-align:right">[−0,07, 8,97]</td>
+<td style="text-align:right">9,04</td>
+<td style="text-align:right">0,02%</td>
+</tr>
+<tr>
+<td></td>
+<td>Постстратификация</td>
+<td style="text-align:right">+4,46</td>
+<td style="text-align:right">[−0,06, 8,99]</td>
+<td style="text-align:right">9,04</td>
+<td style="text-align:right">−0,01%</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Что именно корректируется</h2>
+<p>Для CUPED использую только выручку до старта X. Вычитаю из выручки Y предсказуемую часть по формуле <code>Y* = Y − θ × (X − mean(X))</code>, где <code>θ = cov(X,Y) / var(X)</code> оценивается по объединённой выборке. При постоянном X коррекция равна нулю. Активность после показа рекомендаций не подходит как ковариата, поскольку изменение продукта могло на неё повлиять.</p>
+<p>Для постстратификации выделяю нулевые траты и положительные интервалы с границами 100, 250, 500, 1 000 и 2 000. Объединяю разницы средних по долям страт во всей выборке. Дисперсия равна сумме внутристратовых дисперсий разниц с квадратами весов при фиксированном составе. Это сравнение способов анализа одного разбиения. Отдельная стратифицированная рандомизация не проводилась.</p>
+<h2>Почему экономия больше сокращения интервала</h2>
+<p>При фиксированных мощности, уровне значимости и целевом эффекте нужный объём приблизительно пропорционален дисперсии. Поэтому экономия равна <code>1 − (SE метода / SE базового)²</code>. В первом сценарии это примерно 28 200 пользователей из 60 000. Это оценка для планирования, фактический трафик обоих тестов одинаков.</p>
+<p>Для проверки устойчивости провёл ещё по 100 повторов с 20 000 участников. Средняя расчётная экономия CUPED составила 48,71% и 0,04%. Слабая связь практически не помогает. Если оценка эффекта пересекла порог значимости только у одного из методов, выбирать его по этому признаку после теста нельзя.</p>
+<p><a href="https://ai.stanford.edu/~ronnyk/2013-02CUPEDImprovingSensitivityOfControlledExperiments.pdf">Статья Deng, Xu, Kohavi и Walker о CUPED</a> · Запуск из корня проекта — <code>python -m portfolio cuped</code>.</p>
+</div>
+          <footer><a href="https://github.com/GrigoryPislegin/ab-testing-portfolio/tree/main/cases/cuped">Код, методика и результаты на GitHub ↗</a>
+          <a href="#top" class="up">Наверх ↑</a></footer>
+        </article>
+        <article id="stopping">
+          <div class="lead">
+            <div><p class="eyebrow">Симуляция · 2 000 траекторий</p>
+            <h1>Когда можно остановить тест подписки?</h1><p><strong>Если команда готова ждать 21 день, выбираю одну финальную проверку.</strong> При необходимости остановиться раньше три заранее назначенные проверки экономят в среднем 11 634 участника при реальном росте, но снижают вероятность его обнаружить с 85,1% до 75,0%. Ежедневный обычный тест объявляет победу почти в каждой четвёртой симуляции без эффекта.</p>
+</div>
+            <aside><b>22,8%</b>Ложные победы при ежедневной проверке</aside>
+          </div>
+          <div class="figure scroll" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 850 352" width="850" height="352" font-family="Arial, sans-serif"><title>Ложные победы к каждому дню теста</title><desc>Из 1 000 симуляций без эффекта. Накопленное число сигналов для каждого правила, горизонт 21 день.</desc><rect width="850" height="352" rx="14" fill="#ffffff"/>
+<text x="24.00" y="34" text-anchor="start" font-size="22" font-weight="700" fill="#18273b">Ложные победы к каждому дню теста</text>
+<text x="24.00" y="60" text-anchor="start" font-size="14" font-weight="400" fill="#50627a">Из 1 000 симуляций без эффекта. Накопленное число сигналов для каждого правила, горизонт 21 день.</text>
+<line x1="70.00" y1="285.00" x2="620.00" y2="285.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="57.00" y="290.0" text-anchor="end" font-size="15" font-weight="400" fill="#50627a">0</text>
+<line x1="70.00" y1="245.00" x2="620.00" y2="245.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="57.00" y="250.0" text-anchor="end" font-size="15" font-weight="400" fill="#50627a">50</text>
+<line x1="70.00" y1="205.00" x2="620.00" y2="205.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="57.00" y="210.0" text-anchor="end" font-size="15" font-weight="400" fill="#50627a">100</text>
+<line x1="70.00" y1="165.00" x2="620.00" y2="165.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="57.00" y="170.0" text-anchor="end" font-size="15" font-weight="400" fill="#50627a">150</text>
+<line x1="70.00" y1="125.00" x2="620.00" y2="125.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="57.00" y="130.0" text-anchor="end" font-size="15" font-weight="400" fill="#50627a">200</text>
+<line x1="70.00" y1="85.00" x2="620.00" y2="85.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="57.00" y="90.0" text-anchor="end" font-size="15" font-weight="400" fill="#50627a">250</text>
+<text x="70.00" y="313" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">1 д.</text>
+<text x="235.00" y="313" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">7 д.</text>
+<text x="427.50" y="313" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">14 д.</text>
+<text x="620.00" y="313" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">21 д.</text>
+<polyline points="70.0,249.00 97.5,225.00 125.0,203.40 152.5,191.40 180.0,181.00 207.5,170.60 235.0,165.00 262.5,161.00 290.0,153.00 317.5,146.60 345.0,142.60 372.5,139.40 400.0,134.60 427.5,129.00 455.0,124.20 482.5,118.60 510.0,117.00 537.5,110.60 565.0,108.20 592.5,105.80 620.0,102.60" fill="none" stroke="#b64119" stroke-width="3"/>
+<circle cx="620.00" cy="102.6" r="5" fill="#b64119" stroke="white" stroke-width="2"/>
+<text x="660.00" y="119" text-anchor="start" font-size="16" font-weight="400" fill="#b64119">Ежедневно</text>
+<text x="660.00" y="145" text-anchor="start" font-size="23" font-weight="700" fill="#b64119">228</text>
+<polyline points="70.0,285.00 97.5,285.00 125.0,285.00 152.5,285.00 180.0,285.00 207.5,285.00 235.0,285.00 262.5,285.00 290.0,285.00 317.5,285.00 345.0,285.00 372.5,285.00 400.0,285.00 427.5,285.00 455.0,285.00 482.5,285.00 510.0,285.00 537.5,285.00 565.0,285.00 592.5,285.00 620.0,242.60" fill="none" stroke="#244abe" stroke-width="3"/>
+<circle cx="620.00" cy="242.6" r="5" fill="#244abe" stroke="white" stroke-width="2"/>
+<text x="660.00" y="185" text-anchor="start" font-size="16" font-weight="400" fill="#244abe">В конце</text>
+<text x="660.00" y="211" text-anchor="start" font-size="23" font-weight="700" fill="#244abe">53</text>
+<polyline points="70.0,285.00 97.5,285.00 125.0,285.00 152.5,285.00 180.0,285.00 207.5,285.00 235.0,272.20 262.5,272.20 290.0,272.20 317.5,272.20 345.0,272.20 372.5,272.20 400.0,272.20 427.5,261.00 455.0,261.00 482.5,261.00 510.0,261.00 537.5,261.00 565.0,261.00 592.5,261.00 620.0,249.00" fill="none" stroke="#087467" stroke-width="3"/>
+<circle cx="620.00" cy="249.0" r="5" fill="#087467" stroke="white" stroke-width="2"/>
+<text x="660.00" y="251" text-anchor="start" font-size="16" font-weight="400" fill="#087467">Три раза</text>
+<text x="660.00" y="277" text-anchor="start" font-size="23" font-weight="700" fill="#087467">45</text>
+</svg>
+</div>
+          <section class="tool">
+  <h2>Сколько тестов уже объявили победу?</h2>
+  <label for="day">День <strong id="dayLabel">21</strong> из 21</label>
+  <input id="day" type="range" min="1" max="21" value="21">
+  <output id="wins" aria-live="polite"></output>
+  <p class="hint">Число ложных побед из 1 000 к выбранному дню. Истинная конверсия одинакова в двух группах.</p>
+</section>
+
+          <div class="body"><h2>Что сравниваю</h2>
+<p>Каждый день поступает по 1 000 новых пользователей в каждую группу, конверсия в подписку измеряется сразу. Максимум за 21 день — 42 000 человек. В A конверсия 10%. В B рассматриваю две ситуации, 10% и 10,8%. Для каждой генерирую 1 000 независимых траекторий ежедневных покупок.</p>
+<p>Заранее выбрана односторонняя гипотеза роста B относительно A. На каждом разрешённом просмотре рассчитываю z-статистику для накопленных долей с общей оценкой дисперсии. Все правила используют одни и те же траектории внутри сценария. После первого пересечения порога объявляется победа B. Без сигнала к концу срока фиксируется отсутствие доказательств роста.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Правило</th>
+<th style="text-align:right">Ложная победа при 0</th>
+<th style="text-align:right">Мощность при +0,8 п. п.</th>
+<th style="text-align:right">Средний N при 0</th>
+<th style="text-align:right">Средний N при росте</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>День 21, α = 0,05</td>
+<td style="text-align:right">5,3%</td>
+<td style="text-align:right">85,1%</td>
+<td style="text-align:right">42 000</td>
+<td style="text-align:right">42 000</td>
+</tr>
+<tr>
+<td>Каждый день, α = 0,05</td>
+<td style="text-align:right">22,8%</td>
+<td style="text-align:right">92,2%</td>
+<td style="text-align:right">35 440</td>
+<td style="text-align:right">15 820</td>
+</tr>
+<tr>
+<td>Дни 7, 14 и 21, α = 0,05 / 3</td>
+<td style="text-align:right">4,5%</td>
+<td style="text-align:right">75,0%</td>
+<td style="text-align:right">41 356</td>
+<td style="text-align:right">30 366</td>
+</tr>
+</tbody>
+</table></div>
+<p>Среднее N учитывает все прогоны, включая те, где победы не было. Стандартная ошибка доли ложных побед по Монте-Карло составляет 0,71, 1,33 и 0,66 п. п. соответственно. Поэтому по разнице 5,3% и 4,5% нельзя надёжно ранжировать два корректных правила.</p>
+<h2>Почему ежедневная проверка выглядит лучше</h2>
+<p>У шума каждый день появляется ещё одна возможность пересечь границу. Накопленные данные зависимы, поэтому формула для 21 независимой попытки здесь не подходит. Рост наблюдаемой мощности до 92,2% сопровождается ростом частоты ложных решений до 22,8%.</p>
+<p>В третьем правиле простая поправка Бонферрони делит общий бюджет ошибки между тремя просмотрами. Это консервативный дизайн с асимптотическими p-значениями. Если нужна мощность 80%, при таком расписании я бы до старта увеличил максимальный объём и повторил симуляцию. Остановка из-за вреда и задержка платежей требуют отдельных правил.</p>
+<p><a href="https://www.kdd.org/kdd2017/papers/view/peeking-at-ab-tests-why-it-matters-and-what-to-do-about-it">Johari, Pekelis и Walsh о повторных проверках</a> · Запуск — <code>python -m portfolio stopping</code>.</p>
+</div>
+          <footer><a href="https://github.com/GrigoryPislegin/ab-testing-portfolio/tree/main/cases/stopping">Код, методика и результаты на GitHub ↗</a>
+          <a href="#top" class="up">Наверх ↑</a></footer>
+        </article>
+        <article id="matching">
+          <div class="lead">
+            <div><p class="eyebrow">Наблюдательная модель · симуляция</p>
+            <h1>Вернул ли промокод покупателей?</h1><p><strong>После подбора пар оценка выросла с −7,53 до +4,33 п. п. при заданном эффекте +4,00 п. п.</strong> Но стоило скрыть один фактор отбора, и тот же анализ показал −7,05 п. п. при хорошем балансе. Для решения о масштабировании я бы сохранил случайную контрольную группу в следующей рассылке.</p>
+</div>
+            <aside><b>+4,33 п, п,</b>Оценка после подбора пар</aside>
+          </div>
+          <div class="figure scroll" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 850 306" width="850" height="306" font-family="Arial, sans-serif"><title>Баланс клиентов до и после подбора пар</title><desc>Модуль стандартизованной разницы средних. Оранжевый — до, синий — после. Ориентир баланса 0,1.</desc><rect width="850" height="306" rx="14" fill="#ffffff"/>
+<text x="24.00" y="34" text-anchor="start" font-size="22" font-weight="700" fill="#18273b">Баланс клиентов до и после подбора пар</text>
+<text x="24.00" y="60" text-anchor="start" font-size="14" font-weight="400" fill="#50627a">Модуль стандартизованной разницы средних. Оранжевый — до, синий — после. Ориентир баланса 0,1.</text>
+<line x1="222.00" y1="81.00" x2="222.00" y2="261.00" stroke="#9aabbe" stroke-width="2" stroke-linecap="round"/>
+<text x="222.00" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,0</text>
+<line x1="310.40" y1="81.00" x2="310.40" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="310.40" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,2</text>
+<line x1="398.80" y1="81.00" x2="398.80" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="398.80" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,4</text>
+<line x1="487.20" y1="81.00" x2="487.20" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="487.20" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,6</text>
+<line x1="575.60" y1="81.00" x2="575.60" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="575.60" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">0,8</text>
+<line x1="664.00" y1="81.00" x2="664.00" y2="261.00" stroke="#dce3ed" stroke-width="1" stroke-linecap="round"/>
+<text x="664.00" y="285" text-anchor="middle" font-size="15" font-weight="400" fill="#50627a">1,0</text>
+<line x1="266.20" y1="81.00" x2="266.20" y2="261.00" stroke="#50627a" stroke-width="1" stroke-linecap="round"/>
+<text x="24.00" y="116" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Давность заказа</text>
+<line x1="587.28" y1="110.00" x2="222.73" y2="110.00" stroke="#dce3ed" stroke-width="4" stroke-linecap="round"/>
+<circle cx="587.28" cy="110" r="7" fill="#b64119" stroke="white" stroke-width="2"/>
+<circle cx="222.73" cy="110" r="7" fill="#244abe" stroke="white" stroke-width="2"/>
+<text x="821.00" y="115" text-anchor="end" font-size="16" font-weight="400" fill="#18273b">0,826 → 0,002</text>
+<text x="24.00" y="176" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Число заказов</text>
+<line x1="459.19" y1="170.00" x2="222.57" y2="170.00" stroke="#dce3ed" stroke-width="4" stroke-linecap="round"/>
+<circle cx="459.19" cy="170" r="7" fill="#b64119" stroke="white" stroke-width="2"/>
+<circle cx="222.57" cy="170" r="7" fill="#244abe" stroke="white" stroke-width="2"/>
+<text x="821.00" y="175" text-anchor="end" font-size="16" font-weight="400" fill="#18273b">0,537 → 0,001</text>
+<text x="24.00" y="236" text-anchor="start" font-size="17" font-weight="400" fill="#18273b">Сумма трат</text>
+<line x1="432.01" y1="230.00" x2="225.62" y2="230.00" stroke="#dce3ed" stroke-width="4" stroke-linecap="round"/>
+<circle cx="432.01" cy="230" r="7" fill="#b64119" stroke="white" stroke-width="2"/>
+<circle cx="225.62" cy="230" r="7" fill="#244abe" stroke="white" stroke-width="2"/>
+<text x="821.00" y="235" text-anchor="end" font-size="16" font-weight="400" fill="#18273b">0,475 → 0,008</text>
+</svg>
+</div>
+          <section class="tool">
+  <h2>Что будет, если пропустить фактор отбора?</h2>
+  <label><input id="hiddenFactor" type="checkbox"> При назначении промокода учитывался скрытый риск оттока</label>
+  <output id="bias" aria-live="polite"></output>
+  <p class="hint">В обоих сценариях истинный эффект составляет +4 п. п. График выше показывает основной сценарий.</p>
+</section>
+
+          <div class="body"><h2>Почему прямое сравнение вводит в заблуждение</h2>
+<p>В симуляции участвуют 80 000 клиентов. Историю до рассылки описывают три показателя — дни с последнего заказа, число заказов и сумма трат. Клиентам с давним заказом и низкой активностью чаще отправляют промокод. Такие клиенты изначально реже возвращаются. Измеряем хотя бы один заказ в следующие 30 дней. Воздействие — отправка, использование кода не требуется.</p>
+<p>К вероятности заказа каждого получателя прибавляю 0,04. Это известное изменение вероятности в модели. Реализованные бинарные исходы содержат случайный шум. Целевая величина — средний эффект отправки для получателей, которым удалось подобрать контроль (ATT на области пересечения).</p>
+<h2>Как формируются пары</h2>
+<ol>
+<li>Стандартизую три исторических признака. Логистическая регрессия без регуляризации оценивает вероятность назначения. Модель не видит будущих заказов.</li>
+<li>Для каждого получателя внутри диапазона логитов контроля ищу ближайшего клиента без промокода. Максимальная дистанция равна 0,2 стандартного отклонения логита по всей выборке. Допускаю повторное использование контроля.</li>
+<li>Для каждого признака делю разницу средних на корень из полусуммы групповых дисперсий <strong>до</strong> подбора. Знаменатель фиксирую. Ориентир для модуля стандартизованной разницы (SMD) — менее 0,1. После подбора повторные контроли входят с соответствующим весом.</li>
+</ol>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Признак</th>
+<th style="text-align:right">Модуль SMD до</th>
+<th style="text-align:right">Модуль SMD после</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Давность</td>
+<td style="text-align:right">0,826</td>
+<td style="text-align:right">0,002</td>
+</tr>
+<tr>
+<td>Число заказов</td>
+<td style="text-align:right">0,537</td>
+<td style="text-align:right">0,001</td>
+</tr>
+<tr>
+<td>Сумма трат</td>
+<td style="text-align:right">0,475</td>
+<td style="text-align:right">0,008</td>
+</tr>
+</tbody>
+</table></div>
+<p>В основном сценарии нашлись пары для 24 164 из 24 165 получателей. Доля заказавших у них 31,59%, в подобранном контроле 27,26%. Уникальных контролей всего 15 625, один клиент использован до 12 раз. Эффективный размер контроля по весам равен примерно 10 931. Обычный интервал для независимых групп игнорировал бы повторное использование клиентов. Здесь показываю точечные оценки и диагностику, без заявления о значимости.</p>
+<h2>Что меняется при скрытом факторе</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Условия</th>
+<th style="text-align:right">До подбора</th>
+<th style="text-align:right">После</th>
+<th style="text-align:right">Задано</th>
+<th style="text-align:right">Макс. модуль SMD после</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Факторы назначения известны</td>
+<td style="text-align:right">−7,53 п. п.</td>
+<td style="text-align:right">+4,33 п. п.</td>
+<td style="text-align:right">+4,00 п. п.</td>
+<td style="text-align:right">0,0082</td>
+</tr>
+<tr>
+<td>Пропущен риск оттока</td>
+<td style="text-align:right">−15,31 п. п.</td>
+<td style="text-align:right">−7,05 п. п.</td>
+<td style="text-align:right">+4,00 п. п.</td>
+<td style="text-align:right">0,0060</td>
+</tr>
+</tbody>
+</table></div>
+<p>Во втором сценарии скрытый риск оттока повышает вероятность получить код и снижает вероятность вернуться. Баланс измеренных признаков сохраняется. Обменность групп при заданных признаках нарушена. В реальной задаче я бы уточнил у маркетинга все правила отбора, проверил пересечение распределений, историю контактов и результаты на периоде до рассылки. Эксперимент с контрольной группой помог бы отделить эффект от оставшегося смещения.</p>
+<p><a href="https://habr.com/ru/companies/yandex/articles/1004060/">Разбор PSM в Яндекс Путешествиях</a> · Запуск — <code>python -m portfolio matching</code>.</p>
+</div>
+          <footer><a href="https://github.com/GrigoryPislegin/ab-testing-portfolio/tree/main/cases/matching">Код, методика и результаты на GitHub ↗</a>
+          <a href="#top" class="up">Наверх ↑</a></footer>
+        </article></main>
+<script>
+const data={"mail": [[0.769827155895, 0.422109824666, 1.117544487123], [0.424412215937, 0.112397985365, 0.736426446508]], "stops": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 53], [0, 0, 0, 0, 0, 0, 16, 16, 16, 16, 16, 16, 16, 30, 30, 30, 30, 30, 30, 30, 45], [45, 75, 102, 117, 130, 143, 150, 155, 165, 173, 178, 182, 188, 195, 201, 208, 210, 218, 221, 224, 228]], "psm": {"observed": [4.329, 0.00818], "hidden": [-7.054, 0.00598]}};
+const el=id=>document.getElementById(id);
+const links=[...document.querySelectorAll('nav a')];
+const articles=[...document.querySelectorAll('article')];
+function showCase(){
+  const target=articles.find(a=>'#'+a.id===location.hash)||articles[0];
+  articles.forEach(a=>a.hidden=a!==target);
+  links.forEach(a=>a.hash==='#'+target.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.title=target.querySelector('h1').textContent+' · Григорий Пислегин';
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',showCase);
+document.querySelectorAll('.up').forEach(a=>a.onclick=e=>{e.preventDefault();window.scrollTo(0,0);links.find(l=>l.hasAttribute('aria-current')).focus()});
+showCase();
+function stats(id,rows){
+ const box=document.createElement('div');box.className='stats';
+ for (const [label,value,extra] of rows){
+   const block=document.createElement('div');block.textContent=label;
+   const val=document.createElement('b');val.textContent=value;block.append(val);
+   if(extra){const detail=document.createElement('small');detail.textContent=extra;block.append(detail)}
+   box.append(block);
+ }
+ el(id).replaceChildren(box);
+}
+const fmt=(x,n=2)=>x.toLocaleString('ru-RU',{maximumFractionDigits:n,minimumFractionDigits:n});
+const dollars=x=>fmt(x)+' $';
+let csv='';
+function recalc(){
+ const m=el('margin'), c=el('cost');
+ el('save').disabled=!m.validity.valid||!c.validity.valid;
+ if(el('save').disabled){el('profit').textContent='Укажите маржу от 0 до 100% и стоимость от 0 до 10 000 центов.';csv='';return}
+ const margin=m.valueAsNumber/100, unit=c.valueAsNumber/100;
+ const names=['Мужской ассортимент','Женский ассортимент'];
+ csv='campaign,margin_pct,cost_cents,volume,profit_usd,lower_usd,upper_usd\n';
+ const rows=data.mail.map((v,i)=>{
+   const [mean,lo,hi]=v.map(x=>1000*(x*margin-unit));
+   csv+=[i?'women':'men',m.valueAsNumber,c.valueAsNumber,1000,mean.toFixed(2),lo.toFixed(2),hi.toFixed(2)].join(',')+'\n';
+   return [names[i],dollars(mean),'('+dollars(lo)+' … '+dollars(hi)+')'];
+ });
+ stats('profit',rows);
+}
+['margin','cost'].forEach(id=>el(id).addEventListener('input',recalc));
+el('save').onclick=()=>{
+ if(!csv)return;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.download='hillstrom-scenario.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+function days(){
+ const d=el('day').valueAsNumber; el('dayLabel').textContent=d;
+ stats('wins',['В конце','Три проверки','Каждый день'].map((s,i)=>[s,data.stops[i][d-1]]));
+}
+function sensitivity(){
+ const [effect,balance]=data.psm[el('hiddenFactor').checked?'hidden':'observed'];
+ stats('bias',[['После подбора',(effect>0?'+':'')+fmt(effect)+' п. п.'],['Истинный эффект','+4,00 п. п.'],['Максимум |SMD|',fmt(balance,4)]]);
+}
+el('day').oninput=days;el('hiddenFactor').onchange=sensitivity;
+recalc();days();sensitivity();
+</script>
+</body>
+</html>
