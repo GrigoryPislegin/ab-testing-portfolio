@@ -2,12 +2,14 @@
 
 import csv
 import gzip
+import ssl
 from hashlib import sha256
 from math import exp
 from pathlib import Path
 from statistics import NormalDist
 from urllib.request import urlopen
 
+import certifi
 import numpy as np
 
 from portfolio.stats import holm, means, proportions
@@ -31,7 +33,10 @@ def fetch() -> None:
     if DATA.exists():
         verify(DATA.read_bytes())
         return
-    with urlopen(URL, timeout=45) as response:
+    # Some Python installations on macOS ship without a default CA bundle.
+    context = ssl.create_default_context()
+    context.load_verify_locations(cafile=certifi.where())
+    with urlopen(URL, context=context, timeout=45) as response:
         raw = response.read()
     verify(raw)
     DATA.parent.mkdir(exist_ok=True)

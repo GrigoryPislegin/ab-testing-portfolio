@@ -74,3 +74,20 @@ def test_balance_does_not_identify_effect() -> None:
 def test_invalid_counts() -> None:
     with pytest.raises(ValueError):
         proportions(3, 2, 1, 2)
+
+
+def test_download_verifies_before_saving(tmp_path, monkeypatch) -> None:
+    import io
+    import ssl
+
+    def fake_download(url: str, *, context: ssl.SSLContext, timeout: int) -> io.BytesIO:
+        assert url == email.URL
+        assert context.verify_mode == ssl.CERT_REQUIRED and context.check_hostname
+        assert context.cert_store_stats()["x509_ca"] > 0
+        return io.BytesIO(b"corrupt file")
+
+    monkeypatch.setattr(email, "DATA", tmp_path / "archive.gz")
+    monkeypatch.setattr(email, "urlopen", fake_download)
+    with pytest.raises(ValueError):
+        email.fetch()
+    assert not email.DATA.exists()
